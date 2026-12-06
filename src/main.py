@@ -1,6 +1,7 @@
 import time
 from screener import get_passing_tickers
 from analyst import analyse
+from trader import buy
 
 MONTHLY_AMOUNT = 100
 MAX_PICKS = 5
@@ -24,5 +25,6 @@ if picks:
     each = MONTHLY_AMOUNT / len(picks)
     for ticker in picks:
         print("Buy", round(each, 2), "dollars of", ticker)
+        buy(ticker, each)
 else:
     print("No positive picks this month, so buy nothing.")
