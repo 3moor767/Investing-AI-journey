@@ -6,7 +6,7 @@ A Python project building an AI-powered investing assistant, from data and backt
 
 - [x] Stage 1: Download and chart historical price data
 - [x] Stage 2: Build a stock screener with sector and financial filters
-- [ ] Stage 3: Backtest simple strategies against an index
+- [x] Stage 3: Backtest simple strategies against an index
 - [ ] Stage 4: Add an AI layer that reads news and explains picks
 - [ ] Stage 5: Paper trading and a results dashboard
 

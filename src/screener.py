@@ -4,7 +4,7 @@ import pandas as pd
 EXCLUDED_SECTORS = ["Financial Services"]
 EXCLUDED_KEYWORDS = ["alcohol", "beer", "wine", "casino", "gambling", "tobacco", "defense", "weapons", "adult"]
 
-TICKERS = pd.read_csv("TidalFG_Holdings_SPUS.csv")["StockTicker"].dropna().tolist()[:30]
+TICKERS = pd.read_csv("data/TidalFG_Holdings_SPUS.csv")["StockTicker"].dropna().tolist()[:30]
 MAX_DEBT_RATIO = 0.33
 
 for ticker in TICKERS:
