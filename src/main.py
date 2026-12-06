@@ -3,5 +3,8 @@ from analyst import analyse
 
 tickers = get_passing_tickers()
 
+print("\n===== VERDICTS =====")
 for ticker in tickers:
-    print(ticker, analyse(ticker))
+    answer = analyse(ticker)
+    verdict = answer.split()[0].strip(".,:*").upper()
+    print(ticker, "->", verdict)
