@@ -2,7 +2,9 @@ name: Weekly investing run
 
 on:
   schedule:
-    - cron: "0 18 * * 1,3,5"
+    # Runs Mon-Fri at 22:15 UTC (after US market close)
+    # Change "1-5" to "5" for Friday-only weekly runs
+    - cron: "15 15 * * 1-5"
   workflow_dispatch:
 
 jobs:
@@ -15,9 +17,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - run: pip install yfinance pandas python-dotenv google-genai alpaca-py
+      - name: Install dependencies
+        run: pip install yfinance pandas python-dotenv google-genai alpaca-py
 
-      - run: python src/main.py
+      - name: Run data and investing script
+        run: python src/main.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
